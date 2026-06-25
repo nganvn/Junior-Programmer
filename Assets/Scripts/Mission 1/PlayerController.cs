@@ -1,24 +1,15 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    // Movement tuning (editable in Inspector)
-    [SerializeField] float speed = 5.0f;
-    private const float turnSpeed = 100f;
+    [SerializeField] private CarEngine carEngine;
 
-    private float horizontalInput;
-    private float verticalInput;
-
-    // Update is called once per frame
-    void FixedUpdate()
+    private void Update()
     {
-        horizontalInput = Input.GetAxis("Horizontal");
-        verticalInput = Input.GetAxis("Vertical");
+        float horizontalInput = Input.GetAxisRaw("Horizontal");
+        float verticalInput = Input.GetAxisRaw("Vertical");
+        bool brakeInput = Input.GetKey(KeyCode.Space);
 
-        //Move the vehicle forward
-        transform.Translate(Vector3.forward * Time.deltaTime * speed * verticalInput);
-        //Rotate the vehicle
-        transform.Rotate(Vector3.up * Time.deltaTime * turnSpeed * horizontalInput);
+        carEngine.SetInput(horizontalInput, verticalInput, brakeInput);
     }
 }
